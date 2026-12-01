@@ -24,6 +24,7 @@ tags: ["語音處理", "ASR", "TTS"]
 
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
+>- **[Sage-Interaction (InternLM：9B 全雙工語音互動模型，邊聽邊說、任務委派給後台，FD-Bench v1.5 80.73 同組第一，Apache 2.0 開源權重)](https://huggingface.co/internlm/Sage-Interaction)** `[2026-11-23]` `[開源權重]` `[全雙工語音]` `[即時對話]` `[Apache 2.0]` `[MiniCPM-o 4.5]` `[任務委派]`
 >- **[Hy Realtime (騰訊混元：即時語音模型，四階段訓練專治「口語化掉智商」，能聯網、能點歌演唱)](https://rtcube.cloud.tencent.com/component/hunyuan/index.html)** `[2026-11-13]` 🔥 `[即時語音]` `[端到端]` `[工具呼叫]` `[閉源產品模型]`
 >- **[WenetSpeech-Min (2026-09)](https://aslp-lab.github.io/WenetSpeech-Min-Repo/)**
 >- * **[Qwen-Audio-Jev (Alibaba Token Foundry)](https://arxiv.org/abs/2610.21614)** `[2026-10]` 🔥 `[音訊決策]` `[Jev決策頭]` `[選擇判斷評分]` `[概率校準]` `[高吞吐]` `[未開源]`
@@ -101,6 +102,13 @@ tags: ["語音處理", "ASR", "TTS"]
 
 ### 🚀 即時語音對話框架 (Voice Agent Frameworks)
 要在本地端部署極速的語音模型，或是打造像 ChatGPT Voice 一樣能自然對話的 AI，你需要以下這些前沿框架：
+
+* **[Sage-Interaction (InternLM：9B 全雙工語音互動模型，邊聽邊說、任務委派給後台，FD-Bench v1.5 80.73 同組第一，Apache 2.0 開源權重)](https://huggingface.co/internlm/Sage-Interaction)** `[2026-11-23]` `[開源權重]` `[全雙工語音]` `[即時對話]` `[Apache 2.0]` `[MiniCPM-o 4.5]` `[任務委派]`
+  * **核心優勢**：**上海 AI 實驗室 InternLM 團隊在 11 月 23 日開源的 Sage-Interaction：9B 參數的全雙工多模態互動模型，建在 MiniCPM-o 4.5 之上，串流音訊與影像進來、即時語音出去，邊聽邊說、不用等對方講完。** 關鍵設計是前台後台分工：前台語音模型一直講著話、維持對話不斷線，需要動腦或動工具的任務就委派給後台模型，結果回來再自然接進對話；打斷了會停下來重想、短應聲後能接續、背景雜音也不會打斷節奏。官方數字：全雙工基準 FD-Bench v1.5 平均 80.73，在對照的八個模型裡第一（開源與閉源同場比）；輪替延遲 1.29 秒；日常委派任務 Daily Delegation 80.47 F1、報時任務 Time Speak 85.96 F1。程式碼與權重皆 Apache 2.0，單張 GPU 就能跑即時語音展示。
+  * **解決痛點 / 推薦場景**：**解決了「語音助手講話時就聽不見、複雜任務一來對話就卡住」的痛點。** 舊方法：輪流講話的語音模型得等靜音才開口，被打斷就從頭來；碰到要查資料、跑工具的請求，整段對話停在那裡等，聽起來像當機。甜點區：想做能隨時打斷、又能真的把事辦完的語音 Agent 的團隊（客服、語音助理、車載對話），前台負責說話、後台負責辦事的分工可直接抄；想在地端自架全雙工語音、不想走閉源 API 的系統。誠實講定位：基準皆 InternLM 自報，尚未獨立複現；多方對話裡的社交判斷仍是弱項（talking-to-others 子項 61.00）；展示要 Linux、支援 BF16 的 NVIDIA GPU、Python 3.12 與 CUDA 12.8，門檻不低。
+  * **量化基準 (皆 InternLM 官方公布，模型卡，尚未獨立複現)**：FD-Bench v1.5 平均 80.73（對照八個模型第一）；FD-Bench v1 輪替延遲 1.29 秒；Daily Delegation 80.47 F1、Time Speak 85.96 F1。架構：9B 參數、MiniCPM-o 4.5 底座；程式碼與權重 Apache 2.0，HF 與 ModelScope 皆可下載。
+  * **資源**：[🤗 HF 模型卡 (internlm/Sage-Interaction)](https://huggingface.co/internlm/Sage-Interaction) | [🐙 GitHub (InternLM/Sage-Interaction)](https://github.com/InternLM/Sage-Interaction) | [📰 Fullduplex 週報 2026-W49 (2026-11-30)](https://www.fullduplex.ai/signals/2026-W49)
+  * **附註 (未獨立查證)**：窗口依據：專案文件標示 2026 年 11 月 23 日開源，媒體集中報導於 11 月 27 至 28 日，本週 Fullduplex 週報（2026-11-30）收錄，前幾班次漏收，本日補登。所有基準皆 InternLM 官方公布，尚未獨立複現。本條目為 A 線（補登），路由：Speech-Processing-Paper README.md 的「即時語音對話框架」小節首項。
 
 * **[Hy Realtime (騰訊混元：即時語音模型，四階段訓練專治「口語化掉智商」，能聯網、能點歌演唱)](https://rtcube.cloud.tencent.com/component/hunyuan/index.html)** `[2026-11-13]` 🔥 `[即時語音]` `[端到端]` `[工具呼叫]` `[閉源產品模型]`
   * **核心優勢**：**把端到端語音模型的老問題「為了說得像人話、推理先掉一截」當成訓練管線問題系統性拆解。** 後訓練四階段：CT (千萬小時級多源語音，任務從 ASR 擴到音訊理解、音樂理解、語音翻譯，並以 51 套純文本 + 50+ 套語音評測矩陣盯住文本智商不降) → SFT (重構口語化改寫生產鏈路，高品質文本資料遷移到語音任務的有效保留率從 21% 拉到 69%，配 MinHash LSH 多樣性去重與十維剛性評測護欄) → MOPD 多教師跨模態在線蒸餾 (混元文本教師守知識、推理與指令遵循，混元語音 Agent 教師教多輪對話、即時聯網與工具呼叫，雙通路 on-policy 逐 token 監督) → RL (通用偏好模型平滑打分 + 規則清單確定性校驗的雙軌獎勵、安全格式風格邏輯的底線門控一票否決、工具呼叫過程級獎勵、冗餘檢索階梯式降權)。預訓練即納入情感、語調、環境音等副語言特徵，話說半截、含糊、中途改口可結合上下文還原意圖。
