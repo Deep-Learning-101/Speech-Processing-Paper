@@ -24,6 +24,8 @@ tags: ["語音處理", "ASR", "TTS"]
 
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
+>- **[Cohere Transcribe 2 / Nano (Apache 2.0 開源，14 語轉錄＋時間戳＋去口頭詞模式，繁體中文預設出簡體)](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)** `[2026-12-07]` 🔥 `[開源權重]` `[ASR]` `[時間戳]` `[Apache 2.0]` `[輕量部署]`
+
 >- **[Duplex-MPE：多人全雙工語音評測基準 (測的不是反應快，而是 AI 的社交分寸感)](https://arxiv.org/abs/2609.31948)** `[2026-09]` 🔥 `[全雙工評測]` `[多人對話]` `[選擇性回應]` `[開源基準]`
 >- **[Sage-Interaction (InternLM：9B 全雙工語音互動模型，邊聽邊說、任務委派給後台，FD-Bench v1.5 80.73 同組第一，Apache 2.0 開源權重)](https://huggingface.co/internlm/Sage-Interaction)** `[2026-11-23]` `[開源權重]` `[全雙工語音]` `[即時對話]` `[Apache 2.0]` `[MiniCPM-o 4.5]` `[任務委派]`
 >- **[Hy Realtime (騰訊混元：即時語音模型，四階段訓練專治「口語化掉智商」，能聯網、能點歌演唱)](https://rtcube.cloud.tencent.com/component/hunyuan/index.html)** `[2026-11-13]` 🔥 `[即時語音]` `[端到端]` `[工具呼叫]` `[閉源產品模型]`
@@ -416,6 +418,12 @@ tags: ["語音處理", "ASR", "TTS"]
 ---
 
 #### 🌐 國際巨頭與創新架構 (Global Tech & Innovations)
+
+* **[Cohere Transcribe 2 / Nano（Cohere：Apache 2.0 開源，14 語轉錄＋時間戳＋去口頭詞模式）](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)** `[2026-12-07]` 🔥 `[開源權重]` `[ASR]` `[時間戳]` `[Apache 2.0]` `[輕量部署]`
+  * **核心優勢**：**2B 旗艦與 450M 輕量版同一架構，英文錯誤率直逼閉源水準，輕量版筆電就能跑。** Cohere 2026-12-07 以 Apache 2.0 開源 Transcribe 2（2B）與 Nano（450M），支援含中文在內的 14 種語言，新增詞級時間戳（10ms）與去除口頭詞的 clean 模式，另有保留原話的 verbatim 模式；自動語言偵測、靜音誤觸大幅改善（HushBench：2B 0.00%、Nano 0.61%，前代 48.71%）。英文 Open ASR Leaderboard 7 個公開集：2B 4.39%、Nano 5.22%；FLEURS 14 語平均錯誤率 2B 2.99%、Nano 4.51%（前代 5.33%）。單張 H100 跑 vLLM 長音檔線上服務，吞吐 2B 4,310 倍、Nano 8,120 倍即時。
+  * **解決痛點 / 推薦場景**：**開源轉錄要不是太重、就是缺時間戳與清理模式，下游做字幕與會議紀要還要再洗一遍。** 2B 與 Nano 把時間戳、去口頭詞、自動語言偵測一次給齊，Nano 450M 參數在本機與邊緣裝置都跑得動，OpenRouter 每小時約 0.09／0.03 美元，試用 API 就能先驗證。極度適合**預算有限的輕量上線**、**字幕製作**、**短音檔批次轉寫**；中英夾雜頻繁的場景選 2B，不要選 Nano。
+  * **資源**：[🤗 HF 模型卡 Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) | [🤗 HF 模型卡 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) | [📝 獨立實測 Typd（14 語對照）](https://gettypd.app/benchmarks/) | [📝 台灣實測：同一段台灣音檔對打 WhisperX（Medium）](https://medium.com/@lawrens.pai/cohere-transcribe-2-vs-whisperx-same-taiwanese-audio-one-less-tool-7067d5578c2f)
+  * **查證狀態**：繁體中文重點：沒有任何針對繁體中文的公開評測，所有中文測試都用簡體參考文本（FLEURS cmn_hans_cn、AISHELL-1）；台灣實測（Lawrence Bai，2026-12，同一段台灣音檔對打 WhisperX）顯示 Cohere 預設輸出簡體，14 語沒有繁體選項，要繁體須接 OpenCC 後處理，專有名詞仍要人工校對。中文數字：FLEURS CER 2B 6.84%／Nano 8.83%（官方；Whisper large-v3-turbo 7.96%）；獨立實測 Typd 6.7%／7.7%；Nano AISHELL-1 CER 8.14%。中英夾雜 SwitchLingua：2B 7.05%，Nano 14.91%，差兩倍。Nemotron 對照：朗讀 CER 約 8.62%，但多講者中文會議 AliMeeting 34.95% cpCER。限制：試用 API 每分鐘 20 次、每月 1,000 次請求、單檔上限 25MB；本機部署需 Python 3.11+、Transformers 5.27.0，超過 35 秒自動分塊；模型本身不支援講者分離、原生串流、自訂詞彙表與翻譯，完整工作流須另行拼裝。
 
 * **[Nemotron 3.5 Transcribe（NVIDIA：40 語轉錄＋說話人標註＋翻譯＋錄音問答，單一檢查點）](https://huggingface.co/blog/nvidia/nemotron-transcribe-granary)** `[2026-10-28]` 🔥 `[多語ASR]` `[說話人標註]` `[錄音問答]` `[MoE]` `[Granary-v2]` `[OpenMDW]`
   * **核心優勢**：**錄音轉寫不必再串四個模型：轉錄、說話人標註、翻譯、錄音問答全部收進同一個可用自然語言指令操控的檢查點，而且單張 GPU 就跑得動。** 30B 參數的混合專家架構（語音編碼器＋混合 Mamba-Transformer 語言模型），每 token 僅啟用約 4B 參數；轉錄 40 語、31 語與英文互譯、13 語說話人標註，單檔最長 1 小時、最多標註 8 位說話人，支援詞級時間戳。同一段錄音換一句指令就換一種輸出：逐字稿、清理版、翻譯、會議決策問答皆可；還能先給術語表與格式慣例，讓醫療、金融、法律專有名詞一次拼對。部署支援 vLLM 與 SGLang-Omni，BF16／FP8／NVFP4 權重已上 HF 與 ModelScope，NeMo-Speech.cpp 本地版與量化版隨後到。
