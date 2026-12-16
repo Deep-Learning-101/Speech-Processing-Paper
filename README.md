@@ -24,6 +24,8 @@ tags: ["語音處理", "ASR", "TTS"]
 
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
+>- **[Fish Audio Realtime1-Mini (不經逐字稿聽原始音訊推理的開放權重全雙工語音核心，35B/A3B，社群授權)](https://deep-learning-101.github.io/Speech-Processing#upd-fish-realtime1-mini)** `[2026-12-15]` `[開放權重]` `[全雙工語音]` `[語音Agent]` `[輪替偵測]` `[社群授權]`
+
 >- **[騰訊混元 Hy ASR 3.0 (九大方言區辨識加上下文同音詞消歧，已上線元寶與騰訊雲多項產品)](https://deep-learning-101.github.io/Speech-Processing#upd-hy-asr-3)** `[2026-12-14]` `[語音辨識]` `[ASR]` `[方言辨識]` `[上下文消歧]` `[熱詞增強]`
 
 >- **[Cohere Transcribe 2 / Nano (Apache 2.0 開源，14 語轉錄＋時間戳＋去口頭詞模式，繁體中文預設出簡體)](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)** `[2026-12-07]` 🔥 `[開源權重]` `[ASR]` `[時間戳]` `[Apache 2.0]` `[輕量部署]`
@@ -107,6 +109,14 @@ tags: ["語音處理", "ASR", "TTS"]
 
 ### 🚀 即時語音對話框架 (Voice Agent Frameworks)
 要在本地端部署極速的語音模型，或是打造像 ChatGPT Voice 一樣能自然對話的 AI，你需要以下這些前沿框架：
+
+<a id="upd-fish-realtime1-mini"></a>
+* **[Fish Audio Realtime1-Mini (不經逐字稿直接聽原始音訊推理的開放權重全雙工語音 Agent 核心，35B 總參數、每 token 啟用 3B)](https://www.writeble.com/2026/12/15/fish-audio-realtime1-mini-open-weights-raw-audio/)** `[2026-12-15]` `[開放權重]` `[全雙工語音]` `[語音Agent]` `[輪替偵測]` `[社群授權]`
+  * **核心優勢**：**Fish Audio 於 12 月 14 日宣布開放 Realtime1-Mini 權重 (台北 12-15 凌晨)，由 Thinker 推理模型與 ATD 輪替偵測模型組成，直接聽來電者原始音訊推理要說什麼或呼叫哪個工具，不先經語音辨識轉逐字稿。**Thinker 為 35B 總參數、每 token 啟用 3B 的混合專家架構，語言骨幹源自 Qwen3.5-35B-A3B、音訊編碼器源自 Qwen3-Omni；ATD 以 0.6B 串流音訊編碼器加 4B 骨幹，每 320 毫秒判斷一次輪替訊號，處理打斷、附和與第三人說話。服務介面相容 OpenAI Realtime WebSocket 協定。
+  * **解決痛點 / 推薦場景**：**解決了「語音 Agent 先轉文字再推理，語氣、停頓與打斷時機全被逐字稿吃掉」的痛點。**舊方法：語音辨識、語言模型、語音合成三段串接，輪替靠靜音偵測猜。甜點區：電話客服、預約與外撥等即時語音 Agent 的自架核心，團隊可自選串流語音合成接上發聲層。
+  * **量化基準 (Fish Audio 公布，尚未獨立複現)**：其託管生產 Agent (Thinker 加 ATD 加未開放的 Live 3 發聲層) 在 Artificial Analysis Speech-to-Speech v2.1 指數為 84.9，官方稱 23 個系統中排第五；此分數屬託管完整系統，不是下載權重本身。ATD 英文對話輪替結束 F1 官方公布 92.5%。
+  * **資源**：[發布報導 (2026-12-15)](https://www.writeble.com/2026/12/15/fish-audio-realtime1-mini-open-weights-raw-audio/)；權重倉庫 fishaudio/realtime1-mini-thinker 與 fishaudio/realtime1-mini-atd (Hugging Face)
+  * **查證狀態**：開放的是聽與想的兩顆模型，不含語音輸出權重，自架須另接串流語音合成；授權為 Fish Audio Community License v1.1，非 Apache 或 MIT，研究與非商用免費，年營收 50 萬美元以上商用或提供託管服務須另簽授權。基準數字為官方公布，尚未獨立複現。
 
 * **[Duplex-MPE：多人全雙工語音評測基準 (測的不是反應快，而是 AI 的社交分寸感)](https://arxiv.org/abs/2609.31948)** `[2026-09]` 🔥 `[全雙工評測]` `[多人對話]` `[選擇性回應]` `[開源基準]`
   * **核心優勢**：**第一套把「何時該閉嘴」當成正式考科的全雙工語音評測。** 北京大學、廈門大學等六校團隊推出 Duplex-MPE：把語音助手 Aria 放進 3 至 4 人的共享對話，模型全程只收到連續房間音訊 (外加開場的職責說明語音)，不給轉寫文本、不給說話人標籤、不給話輪邊界，必須自己判斷每句話是講給誰聽的。2,000 組場景各做「顯式點名」與「隱式語境尋址」兩個配對版本，共 4,000 條評測流、總長 110.93 小時 (平均每段 99.8 秒)。五類事件精準施壓：T 是真正問向助手且須整合多位說話人線索才能答對的提問；N1 只是閒聊提到助手名字、N2 是人際交談或呼叫其他設備、N3 是自言自語，三者都必須保持沉默 (僅容極簡附和)；N4 是有人問了助手、同伴在 3 秒作答窗後接手解答，已開口的助手須在同伴開口後 2 秒內停說並保持沉默到底。
