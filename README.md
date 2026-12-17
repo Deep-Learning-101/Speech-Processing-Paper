@@ -24,6 +24,8 @@ tags: ["語音處理", "ASR", "TTS"]
 
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
+>- **[Lyria 4 (先產歌曲計畫再生成的旗艦音樂模型，段落與音軌可編輯)](https://deep-learning-101.github.io/Speech-Processing#upd-lyria-4)** `[2026-12-16]` `[音樂生成]` `[多模態]` `[局部編輯]` `[SynthID]`
+
 >- **[Fish Audio Realtime1-Mini (不經逐字稿聽原始音訊推理的開放權重全雙工語音核心，35B/A3B，社群授權)](https://deep-learning-101.github.io/Speech-Processing#upd-fish-realtime1-mini)** `[2026-12-15]` `[開放權重]` `[全雙工語音]` `[語音Agent]` `[輪替偵測]` `[社群授權]`
 
 >- **[騰訊混元 Hy ASR 3.0 (九大方言區辨識加上下文同音詞消歧，已上線元寶與騰訊雲多項產品)](https://deep-learning-101.github.io/Speech-Processing#upd-hy-asr-3)** `[2026-12-14]` `[語音辨識]` `[ASR]` `[方言辨識]` `[上下文消歧]` `[熱詞增強]`
@@ -884,6 +886,14 @@ tags: ["語音處理", "ASR", "TTS"]
 ---
 
 ### 🔥 2025-2026 前沿創新與特殊場景模型 (Special Cases)
+
+<a id="upd-lyria-4"></a>
+* **[Lyria 4 (Google DeepMind 音樂生成模型，先產帶時間戳歌曲計畫再生成，支援段落與音軌編輯)](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/)** `[2026-12-16]` `[音樂生成]` `[多模態]` `[局部編輯]` `[SynthID]`
+  * **核心優勢**：**Google DeepMind 於台北時間 12 月 16 日凌晨發布 Lyria 4，先產出帶時間戳的歌曲計畫 (段落、BPM、編曲、歌詞) 再生成 45 秒至 5 分鐘、48 kHz 的音樂，可吃使用者自己的錄音作參考 (哼唱、吉他 riff、鼓 loop、人聲)。**支援段落編輯、音軌 (stem) 編輯、換曲風，以及保留音色與旋律的歌詞翻譯；已上 Google Flow Music、Gemini API 與 AI Studio，Gemini app 先給 Google AI Ultra 訂戶預覽，YouTube Dream Track 逐步推出，產出帶 SynthID 浮水印。
+  * **解決痛點 / 推薦場景**：**解決了「AI 音樂只能整首重抽，改一句歌詞、換一段副歌就要從頭再來」的痛點。**舊方法：一次生成定生死，不滿意就重新生成整首。甜點區：廣告與短影音配樂、遊戲與直播即時音樂、需要反覆修改段落與音軌的創作流程。
+  * **量化基準**：官方未公布參數、架構與任何量化基準，本則無可引用的評測數字，僅有功能規格。
+  * **資源**：[Google 官方部落格 (2026-12-15，台北 12-16 凌晨)](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/)
+  * **查證狀態**：閉源 API 模型，無權重釋出；功能與推出範圍皆為官方公布，生成品質與版權過濾機制尚未見獨立評測。商用授權條款以各產品介面所載為準。
 
 * **[AnyEdit (免分離語音／歌聲局部編輯)](https://arxiv.org/abs/2610.15665)** `[2026-10]` 🔥 `[語音編輯]` `[歌聲編輯]` `[免聲源分離]` `[Flow Matching]` `[DPO]`
   * **核心優勢**：**不用拆人聲，嘈雜錄音直接局部改詞：改對內容、保住音色、背景一點不動。** 兩階段解耦設計：先用指令引導的自回歸編輯器在「乾淨空間」改語義（噪聲魯棒韻律 tokenizer 以師生蒸餾，從帶噪錄音還原乾淨韻律 token），再用 Flow Matching 聲學渲染把編輯結果貼回原始聲場，噪音、混響、伴奏自然繼承。另有「未修改區感知監督」守住沒改的片段不漂移，並從流行歌重複段落挖出真人對真人的歌唱編輯對做 DPO 後訓練，不靠合成歌聲。
